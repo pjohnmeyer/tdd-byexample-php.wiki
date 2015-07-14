@@ -22,7 +22,7 @@ Once again, PHP default equality comparison requires no additional code here.
 ## Chapter 8: Makin' Objects
 The examples here are particularly difficult to map, because PHP 5 does not have the concept of return types, thus no covariant return types. [Meanwhile, in PHP 7...](https://wiki.php.net/rfc/return_types)
 
-The easiest change I could think of, which in essence achieves all of Chapters 8, 9, and 10 is to remove `::times` from Dollar and Franc, and add this to Money:
+The easiest change I could think of, which in essence achieves the primary goal of Chapters 8, 9, and 10 -- to remove `::times` from `Dollar` and `Franc` -- is adding this to `Money`:
 
 ```php
 public function times($multiplier)
