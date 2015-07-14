@@ -27,7 +27,7 @@ The easiest change I could think of, which in essence achieves the primary goal 
 ```php
 public function times($multiplier)
 {
-   $my_class = get_class($this);
+   $child_class = get_class($this);
    return new $my_class($this->amount * $multiplier);
 }
 ```
@@ -35,3 +35,6 @@ public function times($multiplier)
 We haven't begun addressing removing access to `Dollar` and `Franc` yet, but we have met the pre-condition of Chapter 11:
 > The two subclasses, `Dollar` and `Franc`, have only their constructors. But because a constructor is not reason enough to have a subclass, we want to delete the subclasses.
 > [Beck/Pg 51]
+
+That said, going through the exercise of making the factory functions seems worthwhile. I'll continue on `master` following the book, but branch `part1-fork` for my own path.
+
