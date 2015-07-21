@@ -38,3 +38,16 @@ We haven't begun addressing removing access to `Dollar` and `Franc` yet, but we 
 
 That said, going through the exercise of making the factory functions seems worthwhile. I'll continue on `master` following the book, but branch `part1-fork` for my own path.
 
+## Chapter 9: Times We're Livin' In
+
+Beck once again reminds us -- these "teeny-tiny steps" are not always necessary. He specifically states:
+> There is no right step size, now and forever.
+> [Beck/Pg 42]
+
+## Chapter 10: Interesting Times
+
+Here is where relying on PHP's built-in member-wise equality bites us -- or does it? When we attempt to switch over to returning `Money` objects from the `times` methods, things go red in a way that we _can't_ fix in one fell swoop. We could write an `equals` method, but that's not idiomatic. Beck, too, encounters a step here in which he decides to back up, but our steps to recovery are a bit different.
+
+1) Moved Franc::times up (still returning Francs)
+2) Deleted Dollar::times -- Dollar tests now fail
+3) Add an if check to Money::times to return correct type (could have used get_class like above as well, did this for variety).
