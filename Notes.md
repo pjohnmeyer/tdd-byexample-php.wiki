@@ -67,4 +67,3 @@ On the other hand, I personally think you do want to keep assertions around that
 The first step in eliminating the child constructors was, well, eliminating the constructors. Since PHP automatically calls a public parent constructor **with arguments** if no child constructor is present, everything stays green. pjohnmeyer/tdd-byexample-php@78c9bde177d3ba667eb7e9ab43ad94aef5899f3d
 
 At this point... I would actually stop. I _like_ having separate classes for Dollar and Franc, even though they don't "do" anything. Some would say this is an abuse of the type system, and there are pros and cons. I just don't have a reason to delete a concrete type at this point, if the only duplication is `extends Money`.
-
