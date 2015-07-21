@@ -72,3 +72,9 @@ However, one of the big pros of retaining the child constructors is that we can 
 
 For reducing tests, I'm just going to combine `testFrancMultiplication` with `testMultiplication`. pjohnmeyer/tdd-byexample-php@03fd3b6a99880bc72238fc0c7f6f9e230c1e2af6
 
+## Chapter 12: Addition, Finally
+
+The key takeaway for this chapter, for me, is this bullet: "Thought carefully about the possible metaphors for our computation". This is a hallmark of OO; choice of Bank and Expression metaphors make sense (for now). I'm not sure this is the path I would take but we'll roll with it for now.
+
+### ch12-fork
+_forthcoming_
