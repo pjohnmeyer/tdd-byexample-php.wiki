@@ -74,7 +74,42 @@ For reducing tests, I'm just going to combine `testFrancMultiplication` with `te
 
 ## Chapter 12: Addition, Finally
 
+> TDD can't guarantee that we will have flashes of insight at the right moment. However, confidence-giving tests and carefully factored code give us preparation for insight, and preparation for applying that insight when it comes.
+> [Beck/Pg 56]
+
 The key takeaway for this chapter, for me, is this bullet: "Thought carefully about the possible metaphors for our computation". This is a hallmark of OO; choice of Bank and Expression metaphors make sense (for now). I'm not sure this is the path I would take but we'll roll with it for now.
 
 ### ch12-fork
 _forthcoming_
+
+## Chapter 13: Make It
+
+There is reliance on types in the early Java examples, so at first we'll use [`assertInstanceOf`](https://phpunit.de/manual/current/en/appendixes.assertions.html#appendixes.assertions.assertInstanceOf) instead.
+
+## Chapter 14: Change
+
+One of my favorite notes in this chapter, although not relevant to PHP, is the dummy implementation of `hashCode`. 0 is a terrible hash code, but it does indeed get things rolling.
+
+## Chapter 15: Mixed Currencies
+
+Since we're working in PHP, we don't get all of the "compiler errors" when implementing `testMixedAddition`, instead we immediately get a failed test:
+
+    1) TestMoney::testMixedAddition
+    Failed asserting that two objects are equal.
+    --- Expected
+    +++ Actual
+    @@ @@
+     Money Object (
+    -    'amount' => 10
+    +    'amount' => 15
+         'currency' => 'USD'
+     )
+
+There's not nearly as much work to do in this Chapter because of duck typing, but we still end up adding plus to our `Expression` interface. I chose to throw an exception from the unimplemented method instead of returning null.
+
+## Chapter 16: Abstraction, Finally
+
+No real notes to add, except the note on fixtures.
+
+I made a branch named `ch16-fixtures`, in which I moved a lot of the redundancy in the unit tests into `setUp` and `setUpBeforeClass` methods (arbitrarily chosen). The analog of these is `tearDown` and `tearDownAfterClass`. These methods are extremely important when a unit test needs to clean up after itself (e.g. a model UT that inserts test data into a DB).
+
