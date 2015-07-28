@@ -113,3 +113,12 @@ No real notes to add, except the note on fixtures.
 
 I made a branch named `ch16-fixtures`, in which I moved a lot of the redundancy in the unit tests into `setUp` and `setUpBeforeClass` methods (arbitrarily chosen). The analog of these is `tearDown` and `tearDownAfterClass`. These methods are extremely important when a unit test needs to clean up after itself (e.g. a model UT that inserts test data into a DB).
 
+## Chapter 17: Review
+
+## An assignment for the class:
+
+Write a class / module / etc. named “Game” that has two methods
+* roll(pins : int) is called each time the player rolls a ball.  The argument is the number of pins knocked down.
+* score() : int can be called at any point during the game to get the current score
+
+
